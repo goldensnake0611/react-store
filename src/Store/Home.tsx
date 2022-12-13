@@ -14,16 +14,25 @@
  * limitations under the License.
  */
 
-import './Home.css';
-import Category from './Category';
-import { CategoryDetails } from '../data/store-data';
 import React from 'react';
 
+import Category from './Category';
+
+import { CategoryDetails } from '../interfaces/CategoryDetails';
+
+import './Home.css';
+
+/**Properties for the Home component */
 interface Props {
   categories: CategoryDetails[];
 }
 
-const Home: React.FC<Props> = props => {
+/**Home React component
+ *
+ * @param {Props} props The details of the item categories
+ */
+const Home: React.FC<Props> = (props: Props) => {
+  // Return the Home React component
   return (
     <div className="Home">
       {props.categories.map(cat => (

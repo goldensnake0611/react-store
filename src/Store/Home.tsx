@@ -1,11 +1,11 @@
-/**
- * Copyright 2020 Google LLC
+/*
+ * Copyright 2022 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *      http://www.apache.org/licenses/LICENSE-2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -14,16 +14,25 @@
  * limitations under the License.
  */
 
-import './Home.css';
-import Category from './Category';
-import { CategoryDetails } from '../data/store-data';
 import React from 'react';
 
+import Category from './Category';
+
+import { CategoryDetails } from '../interfaces/CategoryDetails';
+
+import './Home.css';
+
+/**Properties for the Home component */
 interface Props {
   categories: CategoryDetails[];
 }
 
-const Home: React.FC<Props> = props => {
+/**Home React component
+ *
+ * @param {Props} props The details of the item categories
+ */
+const Home: React.FC<Props> = (props: Props) => {
+  // Return the Home React component
   return (
     <div className="Home">
       {props.categories.map(cat => (
